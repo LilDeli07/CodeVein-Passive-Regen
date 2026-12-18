@@ -1,0 +1,31 @@
+Passive HP & Ichor Regen 1.1.0
+Building the Windows editor
+
+The prebuilt editor is in the top level of the ZIP. Building it is optional.
+
+On 64-bit Windows with .NET Framework 4.8 and the Framework C# compiler,
+open Command Prompt in this Source folder. Run these two commands.
+
+set "FX=%WINDIR%\Microsoft.NET\Framework64\v4.0.30319"
+"%FX%\csc.exe" /target:winexe /main:Program /win32icon:Regen.ico /out:Rebuilt.exe /nologo /optimize+ /platform:x64 /codepage:65001 /r:System.Xaml.dll /r:"%FX%\WPF\PresentationFramework.dll" /r:"%FX%\WPF\PresentationCore.dll" /r:"%FX%\WPF\WindowsBase.dll" /resource:Editor.xaml,Editor.xaml /resource:same.delta,same.delta /resource:dual.delta,dual.delta Pak.cs GameData.cs Layouts.cs App.cs
+
+The result is Rebuilt.exe in this folder. You can move it on its own.
+
+How the files fit together
+
+App.cs and Editor.xaml provide the WPF interface. Regen.ico is the app icon.
+GameData.cs locates Steam libraries, opens the game archive read-only and
+checks the SHA-256 digest of the required BP_Player data. It applies the
+embedded changes in memory and checks both generated templates.
+
+same.delta uses one shared timer. dual.delta handles different intervals
+and disabled effects. Each file starts with CVR1, followed by little-endian
+signed 32-bit lengths. Positive lengths copy that many bytes from the game
+data at the next 32-bit offset. Negative lengths insert the following bytes
+using the absolute value of the length. The input is the original .uasset
+followed by its .uexp data. A compatible local installation is required.
+
+Layouts.cs lists the locations of the configurable values. Pak.cs writes
+those values, updates the package hashes, validates the result and keeps
+a backup on replacement. Changing versions requires reviewing the source
+data, the two patches and the value locations together.

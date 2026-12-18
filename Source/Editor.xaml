@@ -1,0 +1,139 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="CODE VEIN  ·  Passive HP &amp; Ichor Regen" Background="#14151C" Foreground="#F6F5F7" FontFamily="Segoe UI" FontSize="14" WindowStartupLocation="CenterScreen" SizeToContent="WidthAndHeight" ResizeMode="CanMinimize" UseLayoutRounding="True" TextOptions.TextFormattingMode="Display">
+<Window.Resources>
+<Style TargetType="RepeatButton">
+ <Setter Property="Delay" Value="400"/><Setter Property="Interval" Value="90"/>
+ <Setter Property="FontSize" Value="20"/><Setter Property="Foreground" Value="#EAEBF2"/><Setter Property="Background" Value="#292B36"/>
+ <Setter Property="Cursor" Value="Hand"/><Setter Property="Template">
+ <Setter.Value><ControlTemplate TargetType="RepeatButton"><Border x:Name="Box" Background="{TemplateBinding Background}" CornerRadius="4" Margin="3"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,-2,0,0"/></Border>
+ <ControlTemplate.Triggers>
+ <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Box" Property="Background" Value="#454857"/></Trigger>
+ <Trigger Property="IsPressed" Value="True"><Setter TargetName="Box" Property="Background" Value="#616478"/></Trigger>
+ <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Box" Property="Background" Value="#474D60"/></Trigger>
+ </ControlTemplate.Triggers></ControlTemplate></Setter.Value>
+ </Setter>
+</Style>
+<Style TargetType="Button">
+<Setter Property="Foreground" Value="#F6F5FA"/><Setter Property="FontWeight" Value="SemiBold"/><Setter Property="Height" Value="42"/><Setter Property="Cursor" Value="Hand"/><Setter Property="Padding" Value="16,0"/>
+<Setter Property="Background" Value="#2B2C38"/><Setter Property="Template"><Setter.Value>
+ <ControlTemplate TargetType="Button"><Border x:Name="Box" CornerRadius="5" Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}" BorderThickness="1" BorderBrush="Transparent">
+ <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center"/></Border>
+ <ControlTemplate.Triggers>
+ <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Box" Property="BorderBrush" Value="#B4B8CB"/></Trigger>
+ <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Box" Property="BorderBrush" Value="#F3E9F0"/></Trigger>
+ <Trigger Property="IsPressed" Value="True"><Setter TargetName="Box" Property="Opacity" Value="0.65"/></Trigger>
+ <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Box" Property="Opacity" Value="0.5"/></Trigger>
+ </ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
+</Style>
+</Window.Resources>
+<Viewbox Name="Fit" Stretch="Uniform" StretchDirection="DownOnly">
+<Grid Name="Page" Width="676" Background="#14151C">
+<Grid.RowDefinitions><RowDefinition Height="98"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+<Grid ClipToBounds="True">
+ <Grid.Background><LinearGradientBrush StartPoint="0,0" EndPoint="1,0.25"><GradientStop Color="#261922" Offset="0"/><GradientStop Color="#181922" Offset=".65"/><GradientStop Color="#291C29" Offset="1"/></LinearGradientBrush></Grid.Background>
+ <Canvas IsHitTestVisible="False">
+ <Path Data="M440,111 L553,-2 585,-2 472,111 Z M512,111 L630,-7 720,-7 602,111 Z" Fill="#19AF385A"/>
+ <Path Data="M470,120 L602,-12 M490,120 L622,-12 M594,120 L726,-12" Stroke="#44574559"/>
+ <Path Data="M566,52 L605,13 644,52 605,91 Z M574,52 L605,21 636,52 605,83 Z" Stroke="#C64F65" StrokeThickness="1.5"/>
+ <Path Data="M537,53 L587,53 597,44 604,65 613,34 618,52 661,52" Stroke="#F68390" StrokeThickness="2.2" StrokeLineJoin="Round"/>
+ </Canvas>
+ <StackPanel Margin="26,20,0,0"><TextBlock Text="CODE VEIN    /    OFFLINE MOD    /    v1.1.0" FontSize="12" FontWeight="Bold" Foreground="#F27B92"/><TextBlock Text="Passive HP &amp; Ichor Regen" FontSize="30" FontWeight="SemiBold" Margin="0,2,0,0"/></StackPanel>
+</Grid>
+<Grid Grid.Row="1" Margin="24,15,24,0">
+<Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+<StackPanel Margin="1,0,10,0" VerticalAlignment="Center">
+<TextBlock Text="GAME FOLDER" FontSize="11" Foreground="#A1A7B9" FontWeight="SemiBold"/>
+<TextBlock Name="Location" Margin="0,3,0,0" Text="Choose CodeVein.exe to get started." Foreground="#E8E8F0" TextTrimming="CharacterEllipsis" FontSize="13"/>
+</StackPanel>
+<Button Name="Browse" Grid.Column="1" Height="36" Content="Browse…" ToolTip="Select CodeVein.exe in the main game folder"/>
+</Grid>
+<Grid Name="Fields" Grid.Row="2" Margin="24,16,24,0">
+<Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="16"/><ColumnDefinition/></Grid.ColumnDefinitions>
+<Border Grid.Column="0" Background="#1E1F28" CornerRadius="9" Padding="20,19" BorderThickness="1" BorderBrush="#55323F">
+<StackPanel>
+ <StackPanel Orientation="Horizontal">
+ <Grid Height="32" Width="32" Margin="0,0,11,0">
+ <Path Data="M16,0 L32,16 16,32 0,16 Z" Fill="#39232F" Stroke="#FF869A" StrokeThickness="0.8"/>
+ <Path Data="M12 21 L3 12 C-4 4 6 -2 12 5 C18 -2 28 4 21 12 Z" Fill="#FF869A" Stretch="Uniform" Width="16" Height="17" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+ </Grid>
+ <TextBlock Text="Health" FontSize="20" FontWeight="SemiBold" VerticalAlignment="Center"/>
+ </StackPanel>
+<TextBlock Text="Percent of max HP" Foreground="#C5C6D0" Margin="0,14,0,7" FontSize="13"/>
+<Border Name="B0" BorderBrush="#41414E" BorderThickness="1" Background="#121318" CornerRadius="5">
+<Grid Height="42">
+  <Grid.ColumnDefinitions><ColumnDefinition Width="40"/><ColumnDefinition/><ColumnDefinition Width="40"/></Grid.ColumnDefinitions>
+  <RepeatButton Name="M0" Content="−" ToolTip="Decrease HP per tick" AutomationProperties.Name="Decrease HP per tick"/>
+  <Grid Grid.Column="1" Margin="0,0,0,0"><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="43"/></Grid.ColumnDefinitions>
+  <TextBox Name="V0" Background="Transparent" BorderThickness="0" Padding="0,0,1,1" Foreground="#FAFAFD" CaretBrush="White" SelectionBrush="#C1415E" FontSize="20" FontWeight="SemiBold" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" MaxLength="7" ToolTip="0 to 100%, up to one decimal place" AutomationProperties.Name="Percent of max HP" VerticalAlignment="Stretch"/>
+  <TextBlock Text="%" Grid.Column="1" HorizontalAlignment="Left" VerticalAlignment="Center" Foreground="#959AAA" FontSize="13"/>
+  </Grid>
+  <RepeatButton Grid.Column="2" Name="P0" Content="+" ToolTip="Increase HP per tick" AutomationProperties.Name="Increase HP per tick"/>
+</Grid></Border>
+<TextBlock Text="Interval" Foreground="#C5C6D0" Margin="0,14,0,7" FontSize="13"/>
+<Border Name="B1" BorderBrush="#41414E" BorderThickness="1" Background="#121318" CornerRadius="5">
+<Grid Height="42">
+  <Grid.ColumnDefinitions><ColumnDefinition Width="40"/><ColumnDefinition/><ColumnDefinition Width="40"/></Grid.ColumnDefinitions>
+  <RepeatButton Name="M1" Content="−" ToolTip="Decrease interval" AutomationProperties.Name="Decrease interval"/>
+  <Grid Grid.Column="1" Margin="0,0,0,0"><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="43"/></Grid.ColumnDefinitions>
+  <TextBox Name="V1" Background="Transparent" BorderThickness="0" Padding="0,0,1,1" Foreground="#FAFAFD" CaretBrush="White" SelectionBrush="#C1415E" FontSize="20" FontWeight="SemiBold" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" MaxLength="7" ToolTip="0.1 to 600 seconds, up to one decimal place" AutomationProperties.Name="Interval" VerticalAlignment="Stretch"/>
+  <TextBlock Text="sec" Grid.Column="1" HorizontalAlignment="Left" VerticalAlignment="Center" Foreground="#959AAA" FontSize="13"/>
+  </Grid>
+  <RepeatButton Grid.Column="2" Name="P1" Content="+" ToolTip="Increase interval" AutomationProperties.Name="Increase interval"/>
+</Grid></Border>
+<Border Background="#39232F" CornerRadius="4" Margin="0,17,0,0" Padding="8,7">
+<TextBlock Name="Rate0" Foreground="#FF869A" FontSize="13" FontWeight="SemiBold" TextAlignment="Center"/>
+</Border>
+</StackPanel>
+</Border>
+<Border Grid.Column="2" Background="#1E1F28" CornerRadius="9" Padding="20,19" BorderThickness="1" BorderBrush="#2C4956">
+<StackPanel>
+ <StackPanel Orientation="Horizontal">
+ <Grid Height="32" Width="32" Margin="0,0,11,0">
+ <Path Data="M16,0 L32,16 16,32 0,16 Z" Fill="#18313B" Stroke="#6CDAE5" StrokeThickness="0.8"/>
+ <Path Data="M11 0 C8 6 2 11 2 16 A9 9 0 0 0 20 16 C20 11 14 6 11 0 Z M5 15 C5 20 9 22 12 21 C8 20 7 17 7 15 Z" Fill="#6CDAE5" Stretch="Uniform" Width="16" Height="17" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+ </Grid>
+ <TextBlock Text="Ichor" FontSize="20" FontWeight="SemiBold" VerticalAlignment="Center"/>
+ </StackPanel>
+<TextBlock Text="Ichor per tick" Foreground="#C5C6D0" Margin="0,14,0,7" FontSize="13"/>
+<Border Name="B2" BorderBrush="#41414E" BorderThickness="1" Background="#121318" CornerRadius="5">
+<Grid Height="42">
+  <Grid.ColumnDefinitions><ColumnDefinition Width="40"/><ColumnDefinition/><ColumnDefinition Width="40"/></Grid.ColumnDefinitions>
+  <RepeatButton Name="M2" Content="−" ToolTip="Decrease Ichor per tick" AutomationProperties.Name="Decrease Ichor per tick"/>
+  <Grid Grid.Column="1" Margin="0,0,0,0"><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="43"/></Grid.ColumnDefinitions>
+  <TextBox Name="V2" Background="Transparent" BorderThickness="0" Padding="0,0,1,1" Foreground="#FAFAFD" CaretBrush="White" SelectionBrush="#C1415E" FontSize="20" FontWeight="SemiBold" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" MaxLength="7" ToolTip="0 to 100 whole points" AutomationProperties.Name="Ichor per tick" VerticalAlignment="Stretch"/>
+  <TextBlock Text="pts" Grid.Column="1" HorizontalAlignment="Left" VerticalAlignment="Center" Foreground="#959AAA" FontSize="13"/>
+  </Grid>
+  <RepeatButton Grid.Column="2" Name="P2" Content="+" ToolTip="Increase Ichor per tick" AutomationProperties.Name="Increase Ichor per tick"/>
+</Grid></Border>
+<TextBlock Text="Interval" Foreground="#C5C6D0" Margin="0,14,0,7" FontSize="13"/>
+<Border Name="B3" BorderBrush="#41414E" BorderThickness="1" Background="#121318" CornerRadius="5">
+<Grid Height="42">
+  <Grid.ColumnDefinitions><ColumnDefinition Width="40"/><ColumnDefinition/><ColumnDefinition Width="40"/></Grid.ColumnDefinitions>
+  <RepeatButton Name="M3" Content="−" ToolTip="Decrease interval" AutomationProperties.Name="Decrease interval"/>
+  <Grid Grid.Column="1" Margin="0,0,0,0"><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="43"/></Grid.ColumnDefinitions>
+  <TextBox Name="V3" Background="Transparent" BorderThickness="0" Padding="0,0,1,1" Foreground="#FAFAFD" CaretBrush="White" SelectionBrush="#C1415E" FontSize="20" FontWeight="SemiBold" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" MaxLength="7" ToolTip="0.1 to 600 seconds, up to one decimal place" AutomationProperties.Name="Interval" VerticalAlignment="Stretch"/>
+  <TextBlock Text="sec" Grid.Column="1" HorizontalAlignment="Left" VerticalAlignment="Center" Foreground="#959AAA" FontSize="13"/>
+  </Grid>
+  <RepeatButton Grid.Column="2" Name="P3" Content="+" ToolTip="Increase interval" AutomationProperties.Name="Increase interval"/>
+</Grid></Border>
+<Border Background="#18313B" CornerRadius="4" Margin="0,17,0,0" Padding="8,7">
+<TextBlock Name="Rate2" Foreground="#6CDAE5" FontSize="13" FontWeight="SemiBold" TextAlignment="Center"/>
+</Border>
+</StackPanel>
+</Border>
+</Grid>
+<StackPanel Grid.Row="3" Margin="25,14,25,15">
+ <TextBlock Text="Set either amount to 0 to turn it off. Use the mod in Offline mode." FontSize="13" Foreground="#B4B7C7"/>
+ <TextBlock Name="Status" Margin="0,7,0,0" TextWrapping="Wrap" FontSize="13" Foreground="#CECED9"/>
+</StackPanel>
+<Border Grid.Row="4" Padding="24,16,24,18" BorderThickness="0,1,0,0" BorderBrush="#31323D" Background="#181921">
+<Grid>
+ <Button Name="Reset" HorizontalAlignment="Left" Content="Defaults" ToolTip="Load 2% HP and 1 Ichor every 2 seconds"/>
+ <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+  <Button Name="Back" Content="Previous settings" Background="Transparent" Margin="0,0,9,0" ToolTip="Load the previous settings from the backup"/>
+  <Button Name="Save" Content="Save" Background="#BF3454" Width="155" ToolTip="Write the mod file (Ctrl+S)"/>
+ </StackPanel>
+</Grid>
+</Border>
+</Grid>
+</Viewbox>
+</Window>
